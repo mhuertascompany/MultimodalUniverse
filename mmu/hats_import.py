@@ -222,6 +222,7 @@ def write_hats_from_parquet_dir(
     debug: bool = False,
     client: Client | None = None,
     tmp_dir: str | None = None,
+    create_optional_summaries: bool = True,
 ) -> str:
     """Write a HATS catalog by streaming parquet files from a directory.
 
@@ -252,6 +253,10 @@ def write_hats_from_parquet_dir(
         n_workers: Dask workers (ignored if ``client`` is provided).
         debug: Single-process mode if no client provided.
         client: Pre-built dask ``Client`` to reuse.
+        create_optional_summaries: Generate HATS PNG/HTML/Markdown summaries.
+            Disable for nested image columns if the installed HATS version
+            cannot summarize their statistics. FITS skymaps and HATS metadata
+            are still written.
 
     Returns:
         The path to the inner catalog directory.
@@ -301,6 +306,10 @@ def write_hats_from_parquet_dir(
                 output_artifact_name=catalog_name,
                 output_path=output_path,
                 tmp_dir=ingest_tmp,
+                create_skymap_png=create_optional_summaries,
+                create_partition_info_png=create_optional_summaries,
+                create_summary_html=create_optional_summaries,
+                create_summary_md=create_optional_summaries,
             )
             .catalog(
                 input_file_list=parquet_files,
@@ -309,8 +318,19 @@ def write_hats_from_parquet_dir(
                 dec_column="dec",
                 pixel_threshold=pixel_threshold,
                 lowest_healpix_order=lowest_healpix_order,
+                create_skymap_png=create_optional_summaries,
+                create_partition_info_png=create_optional_summaries,
+                create_summary_html=create_optional_summaries,
+                create_summary_md=create_optional_summaries,
             )
-            .add_margin(margin_threshold=margin_threshold_arcsec, is_default=True)
+            .add_margin(
+                margin_threshold=margin_threshold_arcsec,
+                is_default=True,
+                create_skymap_png=create_optional_summaries,
+                create_partition_info_png=create_optional_summaries,
+                create_summary_html=create_optional_summaries,
+                create_summary_md=create_optional_summaries,
+            )
         )
         with _client_ctx(client, n_workers, debug) as c:
             pipeline_with_client(import_args, c)
