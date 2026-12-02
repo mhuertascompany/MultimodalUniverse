@@ -87,6 +87,8 @@ DATASETS: dict[str, DatasetConfig] = {
     # The build script uses its own --catalog-path / --nircam-root / --miri-root
     # args; raw_path here is a placeholder only.
     "cosmos": DatasetConfig("cosmos", "image", "COSMOS-Web"),
+    "candels_acs": DatasetConfig("candels_acs", "image", "CANDELS"),
+    "candels_wfc3": DatasetConfig("candels_wfc3", "image", "CANDELS"),
 }
 
 
