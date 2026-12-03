@@ -26,12 +26,10 @@ import pyarrow.parquet as pq
 from astropy.io import fits
 from astropy.wcs import WCS
 
-from mmu.hats_configs import MMU_V2_HATS_ROOT
-
-
 FIELDS = ("cosmos", "egs", "goods-n", "goods-s", "uds")
 RAW_ROOT = Path("/mnt/ceph/users/polymathic/external_data/astro/CANDELS")
 SCRATCH_ROOT = Path("/mnt/ceph/users/polymathic/MultimodalUniverse_v2_hats_scratch")
+HATS_ROOT = Path("/mnt/ceph/users/polymathic/MultimodalUniverse_v1.6")
 SIZE = 160
 CHUNK = 128
 SCALE = {"acs": 0.03, "wfc3": 0.06}
@@ -304,13 +302,13 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--output-root", type=Path)
     parser.add_argument("--max-rows", type=int, help="Smoke test only")
     parser.add_argument("--ingest-workers", type=int, default=2)
-    parser.add_argument("--pixel-threshold", type=int, default=2048)
+    parser.add_argument("--pixel-threshold", type=int, default=4096)
     args = parser.parse_args(argv)
     if args.phase == "ingest" and args.field:
         parser.error("--field is only valid for a build")
     name = f"candels_{args.instrument}"
     scratch = args.scratch_dir or SCRATCH_ROOT / name
-    output_root = args.output_root or Path(MMU_V2_HATS_ROOT) / name
+    output_root = args.output_root or HATS_ROOT / name
     scratch.mkdir(parents=True, exist_ok=True)
     specs = source_specs(args.raw_root)
     schema_json = json.dumps(specs, sort_keys=True)
@@ -326,11 +324,11 @@ def main(argv: list[str] | None = None) -> int:
         from mmu.hats_import import write_hats_from_parquet_dir
         provenance = output_root / f"{name.upper()}_PROVENANCE.json"
         if provenance.is_file():
-            print(f"Already ingested: {output_root / name / name}", flush=True)
+            print(f"Already ingested: {output_root / name}", flush=True)
             return 0
         output_root.mkdir(parents=True, exist_ok=True)
         result = write_hats_from_parquet_dir(
-            str(scratch), output_path=str(output_root), catalog_name=name,
+            str(scratch), output_path=str(output_root.parent), catalog_name=name,
             pixel_threshold=args.pixel_threshold, n_workers=args.ingest_workers,
             tmp_dir=str(SCRATCH_ROOT / f"{name}_hats_tmp"),
             create_optional_summaries=False,

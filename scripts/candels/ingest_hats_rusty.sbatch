@@ -10,4 +10,4 @@ set -euo pipefail
 cd /mnt/home/mhuertas/candels_hats_project
 export PYTHONPATH=/mnt/home/mhuertas/candels_hats_project
 exec /mnt/home/mhuertas/cosmos_hats_venv/bin/python -m scripts.candels.build_hats \
-  --instrument "$1" --phase ingest --ingest-workers 2 --pixel-threshold 2048
+  --instrument "$1" --phase ingest --ingest-workers 2 --pixel-threshold 4096

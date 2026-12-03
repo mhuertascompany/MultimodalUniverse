@@ -8,8 +8,7 @@ from pathlib import Path
 
 import pyarrow.parquet as pq
 
-from mmu.hats_configs import MMU_V2_HATS_ROOT
-from scripts.candels.build_hats import FIELDS, SCALE, SIZE, source_specs, RAW_ROOT
+from scripts.candels.build_hats import FIELDS, HATS_ROOT, SCALE, SIZE, source_specs, RAW_ROOT
 
 
 def main() -> None:
@@ -17,8 +16,8 @@ def main() -> None:
     parser.add_argument("--instrument", choices=tuple(SCALE), required=True)
     args = parser.parse_args()
     name = f"candels_{args.instrument}"
-    root = Path(MMU_V2_HATS_ROOT) / name
-    inner = root / name / name
+    root = HATS_ROOT / name
+    inner = root / name
     provenance = root / f"{name.upper()}_PROVENANCE.json"
     if not provenance.is_file():
         raise FileNotFoundError(provenance)

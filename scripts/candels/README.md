@@ -30,7 +30,7 @@ within one node allocation; dependent jobs ingest each completed instrument
 into HATS. Per-field parquet shards in
 `/mnt/ceph/users/polymathic/MultimodalUniverse_v2_hats_scratch/candels_{acs,wfc3}`
 are restartable. Final collections are under
-`/mnt/ceph/users/polymathic/MultimodalUniverse_v2_hats/candels_{acs,wfc3}`.
+`/mnt/ceph/users/polymathic/MultimodalUniverse_v1.6/candels_{acs,wfc3}`.
 Run `python -m scripts.candels.validate_hats --instrument acs` (or `wfc3`)
 after ingest to verify row counts, field identities, unique IDs, image size,
 pixel scale, and the complete source schema. It writes a `*_VALIDATION.json`
