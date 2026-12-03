@@ -303,8 +303,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--scratch-dir", type=Path)
     parser.add_argument("--output-root", type=Path)
     parser.add_argument("--max-rows", type=int, help="Smoke test only")
-    parser.add_argument("--ingest-workers", type=int, default=4)
-    parser.add_argument("--pixel-threshold", type=int, default=8192)
+    parser.add_argument("--ingest-workers", type=int, default=2)
+    parser.add_argument("--pixel-threshold", type=int, default=2048)
     args = parser.parse_args(argv)
     if args.phase == "ingest" and args.field:
         parser.error("--field is only valid for a build")
